@@ -1,1 +1,731 @@
 
+{
+  "version": "3",
+  "templates": [
+    {
+      "type": "container",
+      "title": "JDownloader 2",
+      "name": "jdownloader2",
+      "description": "Powerful download manager with web UI",
+      "logo": "https://raw.githubusercontent.com/jlesage/docker-templates/master/jdownloader2/icon.png",
+      "platform": "linux",
+      "image": "jlesage/jdownloader-2",
+      "ports": [
+        { "container": "5800", "host": "5800" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/jdownloader2/config" },
+        { "container": "/output", "bind": "/volume1/downloads" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "yt-dlp Web UI",
+      "name": "yt-dlp-web-ui",
+      "description": "Web interface for yt-dlp video downloader",
+      "logo": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/.github/logo.png",
+      "platform": "linux",
+      "image": "ghcr.io/yt-dlp/yt-dlp-web-ui:latest",
+      "ports": [
+        { "container": "8080", "host": "8080" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/yt-dlp-web-ui/config" },
+        { "container": "/downloads", "bind": "/volume1/downloads" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "qBittorrent",
+      "name": "qbittorrent",
+      "description": "Fast and lightweight torrent client",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/qbittorrent-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/qbittorrent",
+      "ports": [
+        { "container": "8080", "host": "8090" },
+        { "container": "6881", "host": "6881" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/qbittorrent/config" },
+        { "container": "/downloads", "bind": "/volume1/downloads" }
+      ],
+      "environment": [
+        { "name": "PUID", "value": "1024" },
+        { "name": "PGID", "value": "100" },
+        { "name": "TZ", "value": "Etc/UTC" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Transmission",
+      "name": "transmission",
+      "description": "Simple and efficient torrent client",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/transmission-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/transmission",
+      "ports": [
+        { "container": "9091", "host": "9091" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/transmission/config" },
+        { "container": "/downloads", "bind": "/volume1/downloads" }
+      ],
+      "environment": [
+        { "name": "PUID", "value": "1024" },
+        { "name": "PGID", "value": "100" },
+        { "name": "TZ", "value": "Etc/UTC" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Jellyfin",
+      "name": "jellyfin",
+      "description": "Open-source media server",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jellyfin-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/jellyfin",
+      "ports": [
+        { "container": "8096", "host": "8096" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/jellyfin/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Plex",
+      "name": "plex",
+      "description": "Media server with rich UI",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/plex-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/plex",
+      "ports": [
+        { "container": "32400", "host": "32400" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/plex/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Sonarr",
+      "name": "sonarr",
+      "description": "TV automation and management",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sonarr-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/sonarr",
+      "ports": [
+        { "container": "8989", "host": "8989" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/sonarr/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Radarr",
+      "name": "radarr",
+      "description": "Movie automation and management",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/radarr-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/radarr",
+      "ports": [
+        { "container": "7878", "host": "7878" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/radarr/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Lidarr",
+      "name": "lidarr",
+      "description": "Music automation and management",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lidarr-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/lidarr",
+      "ports": [
+        { "container": "8686", "host": "8686" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/lidarr/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    },
+
+    {
+      "type": "container",
+      "title": "Bazarr",
+      "name": "bazarr",
+      "description": "Subtitle manager for Sonarr/Radarr",
+      "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bazarr-logo.png",
+      "platform": "linux",
+      "image": "linuxserver/bazarr",
+      "ports": [
+        { "container": "6767", "host": "6767" }
+      ],
+      "volumes": [
+        { "container": "/config", "bind": "/volume1/docker/bazarr/config" },
+        { "container": "/media", "bind": "/volume1/media" }
+      ],
+      "restart_policy": "unless-stopped"
+    }
+  ]
+}
+{
+  "type": "container",
+  "title": "Prowlarr",
+  "name": "prowlarr",
+  "description": "Indexer manager for Sonarr/Radarr",
+  "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/prowlarr-logo.png",
+  "platform": "linux",
+  "image": "linuxserver/prowlarr",
+  "ports": [
+    { "container": "9696", "host": "9696" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/prowlarr/config" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Readarr",
+  "name": "readarr",
+  "description": "Book and audiobook manager",
+  "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/readarr-logo.png",
+  "platform": "linux",
+  "image": "linuxserver/readarr",
+  "ports": [
+    { "container": "8787", "host": "8787" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/readarr/config" },
+    { "container": "/media", "bind": "/volume1/media" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Home Assistant",
+  "name": "homeassistant",
+  "description": "Smart home automation platform",
+  "logo": "https://brands.home-assistant.io/homeassistant/logo.png",
+  "platform": "linux",
+  "image": "ghcr.io/home-assistant/home-assistant:stable",
+  "ports": [
+    { "container": "8123", "host": "8123" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/homeassistant/config" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "AdGuard Home",
+  "name": "adguardhome",
+  "description": "Network-wide ad blocker and DNS server",
+  "logo": "https://adguard.com/favicon.ico",
+  "platform": "linux",
+  "image": "adguard/adguardhome",
+  "ports": [
+    { "container": "3000", "host": "3000" },
+    { "container": "53", "host": "53" }
+  ],
+  "volumes": [
+    { "container": "/opt/adguardhome/conf", "bind": "/volume1/docker/adguardhome/config" },
+    { "container": "/opt/adguardhome/work", "bind": "/volume1/docker/adguardhome/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Pi-hole",
+  "name": "pihole",
+  "description": "DNS-level ad blocker",
+  "logo": "https://pi-hole.net/wp-content/uploads/2016/12/cropped-Vortex-R-1.png",
+  "platform": "linux",
+  "image": "pihole/pihole:latest",
+  "ports": [
+    { "container": "80", "host": "8081" },
+    { "container": "53", "host": "53" }
+  ],
+  "volumes": [
+    { "container": "/etc/pihole", "bind": "/volume1/docker/pihole/config" },
+    { "container": "/etc/dnsmasq.d", "bind": "/volume1/docker/pihole/dns" }
+  ],
+  "environment": [
+    { "name": "TZ", "value": "Etc/UTC" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Nginx Proxy Manager",
+  "name": "npm",
+  "description": "Reverse proxy with SSL support",
+  "logo": "https://nginxproxymanager.com/icon.png",
+  "platform": "linux",
+  "image": "jc21/nginx-proxy-manager:latest",
+  "ports": [
+    { "container": "81", "host": "81" },
+    { "container": "80", "host": "80" },
+    { "container": "443", "host": "443" }
+  ],
+  "volumes": [
+    { "container": "/data", "bind": "/volume1/docker/npm/data" },
+    { "container": "/etc/letsencrypt", "bind": "/volume1/docker/npm/letsencrypt" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Uptime Kuma",
+  "name": "uptime-kuma",
+  "description": "Self-hosted monitoring tool",
+  "logo": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/public/icon.png",
+  "platform": "linux",
+  "image": "louislam/uptime-kuma:latest",
+  "ports": [
+    { "container": "3001", "host": "3001" }
+  ],
+  "volumes": [
+    { "container": "/app/data", "bind": "/volume1/docker/uptime-kuma/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Dozzle",
+  "name": "dozzle",
+  "description": "Real-time Docker log viewer",
+  "logo": "https://dozzle.dev/logo.svg",
+  "platform": "linux",
+  "image": "amir20/dozzle:latest",
+  "ports": [
+    { "container": "8080", "host": "8082" }
+  ],
+  "volumes": [
+    { "container": "/var/run/docker.sock", "bind": "/var/run/docker.sock" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Watchtower",
+  "name": "watchtower",
+  "description": "Automatic Docker container updater",
+  "logo": "https://raw.githubusercontent.com/containrrr/watchtower/master/logo.png",
+  "platform": "linux",
+  "image": "containrrr/watchtower",
+  "volumes": [
+    { "container": "/var/run/docker.sock", "bind": "/var/run/docker.sock" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "FileBrowser",
+  "name": "filebrowser",
+  "description": "Web-based file manager",
+  "logo": "https://filebrowser.org/img/logo.png",
+  "platform": "linux",
+  "image": "filebrowser/filebrowser",
+  "ports": [
+    { "container": "80", "host": "8083" }
+  ],
+  "volumes": [
+    { "container": "/srv", "bind": "/volume1" },
+    { "container": "/database", "bind": "/volume1/docker/filebrowser/db" }
+  ],
+  "restart_policy": "unless-stopped"
+}
+{
+  "type": "container",
+  "title": "Nextcloud",
+  "name": "nextcloud",
+  "description": "Self-hosted cloud storage and collaboration platform",
+  "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nextcloud-logo.png",
+  "platform": "linux",
+  "image": "linuxserver/nextcloud",
+  "ports": [
+    { "container": "443", "host": "8443" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/nextcloud/config" },
+    { "container": "/data", "bind": "/volume1/docker/nextcloud/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Immich",
+  "name": "immich",
+  "description": "Self-hosted photo and video backup solution",
+  "logo": "https://immich.app/img/logo.png",
+  "platform": "linux",
+  "image": "ghcr.io/immich-app/immich-server:latest",
+  "ports": [
+    { "container": "2283", "host": "2283" }
+  ],
+  "volumes": [
+    { "container": "/usr/src/app/upload", "bind": "/volume1/media/photos" },
+    { "container": "/config", "bind": "/volume1/docker/immich/config" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "PhotoPrism",
+  "name": "photoprism",
+  "description": "AI-powered photo management",
+  "logo": "https://photoprism.app/img/logo.png",
+  "platform": "linux",
+  "image": "photoprism/photoprism:latest",
+  "ports": [
+    { "container": "2342", "host": "2342" }
+  ],
+  "volumes": [
+    { "container": "/photoprism/storage", "bind": "/volume1/docker/photoprism/storage" },
+    { "container": "/photoprism/originals", "bind": "/volume1/media/photos" }
+  ],
+  "environment": [
+    { "name": "PHOTOPRISM_ADMIN_PASSWORD", "value": "admin" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "MariaDB",
+  "name": "mariadb",
+  "description": "Fast and reliable SQL database",
+  "logo": "https://mariadb.org/wp-content/uploads/2019/11/mariadb-logo-vertical_blue.svg",
+  "platform": "linux",
+  "image": "linuxserver/mariadb",
+  "ports": [
+    { "container": "3306", "host": "3306" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/mariadb/config" }
+  ],
+  "environment": [
+    { "name": "MYSQL_ROOT_PASSWORD", "value": "password" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "PostgreSQL",
+  "name": "postgres",
+  "description": "Powerful open-source SQL database",
+  "logo": "https://www.postgresql.org/media/img/about/press/elephant.png",
+  "platform": "linux",
+  "image": "postgres:latest",
+  "ports": [
+    { "container": "5432", "host": "5432" }
+  ],
+  "volumes": [
+    { "container": "/var/lib/postgresql/data", "bind": "/volume1/docker/postgres/data" }
+  ],
+  "environment": [
+    { "name": "POSTGRES_PASSWORD", "value": "password" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Redis",
+  "name": "redis",
+  "description": "In-memory key-value database",
+  "logo": "https://redis.io/images/redis-white.png",
+  "platform": "linux",
+  "image": "redis:latest",
+  "ports": [
+    { "container": "6379", "host": "6379" }
+  ],
+  "volumes": [
+    { "container": "/data", "bind": "/volume1/docker/redis/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Vaultwarden",
+  "name": "vaultwarden",
+  "description": "Bitwarden-compatible password manager",
+  "logo": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/resources/vaultwarden-icon.png",
+  "platform": "linux",
+  "image": "vaultwarden/server:latest",
+  "ports": [
+    { "container": "80", "host": "8222" }
+  ],
+  "volumes": [
+    { "container": "/data", "bind": "/volume1/docker/vaultwarden/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Tube Archivist",
+  "name": "tube-archivist",
+  "description": "Self-hosted YouTube media library",
+  "logo": "https://raw.githubusercontent.com/tubearchivist/tubearchivist/main/docs/assets/logo.png",
+  "platform": "linux",
+  "image": "bbilly1/tubearchivist:latest",
+  "ports": [
+    { "container": "8000", "host": "8000" }
+  ],
+  "volumes": [
+    { "container": "/cache", "bind": "/volume1/docker/tubearchivist/cache" },
+    { "container": "/config", "bind": "/volume1/docker/tubearchivist/config" },
+    { "container": "/downloads", "bind": "/volume1/downloads" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Glances",
+  "name": "glances",
+  "description": "System monitoring dashboard",
+  "logo": "https://nicolargo.github.io/glances/images/logo.png",
+  "platform": "linux",
+  "image": "nicolargo/glances:latest",
+  "ports": [
+    { "container": "61208", "host": "61208" }
+  ],
+  "volumes": [
+    { "container": "/var/run/docker.sock", "bind": "/var/run/docker.sock" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Netdata",
+  "name": "netdata",
+  "description": "Real-time system monitoring",
+  "logo": "https://www.netdata.cloud/wp-content/uploads/2020/06/netdata-logo.svg",
+  "platform": "linux",
+  "image": "netdata/netdata:latest",
+  "ports": [
+    { "container": "19999", "host": "19999" }
+  ],
+  "volumes": [
+    { "container": "/etc/netdata", "bind": "/volume1/docker/netdata/config" },
+    { "container": "/var/lib/netdata", "bind": "/volume1/docker/netdata/data" },
+    { "container": "/var/run/docker.sock", "bind": "/var/run/docker.sock" }
+  ],
+  "restart_policy": "unless-stopped"
+}
+{
+  "type": "container",
+  "title": "Portainer Agent",
+  "name": "portainer-agent",
+  "description": "Agent for managing remote Docker hosts",
+  "logo": "https://portainer.io/images/logo.svg",
+  "platform": "linux",
+  "image": "portainer/agent:latest",
+  "ports": [
+    { "container": "9001", "host": "9001" }
+  ],
+  "volumes": [
+    { "container": "/var/run/docker.sock", "bind": "/var/run/docker.sock" },
+    { "container": "/var/lib/docker/volumes", "bind": "/var/lib/docker/volumes" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Syncthing",
+  "name": "syncthing",
+  "description": "Continuous file synchronization",
+  "logo": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/syncthing-logo.png",
+  "platform": "linux",
+  "image": "linuxserver/syncthing",
+  "ports": [
+    { "container": "8384", "host": "8384" },
+    { "container": "22000", "host": "22000" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/syncthing/config" },
+    { "container": "/data", "bind": "/volume1/docker/syncthing/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Duplicati",
+  "name": "duplicati",
+  "description": "Backup solution with web UI",
+  "logo": "https://www.duplicati.com/images/logo.png",
+  "platform": "linux",
+  "image": "linuxserver/duplicati",
+  "ports": [
+    { "container": "8200", "host": "8200" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/duplicati/config" },
+    { "container": "/backups", "bind": "/volume1/backups" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "MeTube",
+  "name": "metube",
+  "description": "Web GUI for yt-dlp",
+  "logo": "https://raw.githubusercontent.com/alexta69/metube/master/logo.png",
+  "platform": "linux",
+  "image": "alexta69/metube",
+  "ports": [
+    { "container": "8081", "host": "8084" }
+  ],
+  "volumes": [
+    { "container": "/downloads", "bind": "/volume1/downloads" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Paperless NGX",
+  "name": "paperless-ngx",
+  "description": "Document management system",
+  "logo": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/docs/assets/logo.png",
+  "platform": "linux",
+  "image": "ghcr.io/paperless-ngx/paperless-ngx:latest",
+  "ports": [
+    { "container": "8000", "host": "8010" }
+  ],
+  "volumes": [
+    { "container": "/usr/src/paperless/data", "bind": "/volume1/docker/paperless/data" },
+    { "container": "/usr/src/paperless/media", "bind": "/volume1/docker/paperless/media" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Gitea",
+  "name": "gitea",
+  "description": "Self-hosted Git service",
+  "logo": "https://gitea.io/images/gitea.png",
+  "platform": "linux",
+  "image": "gitea/gitea:latest",
+  "ports": [
+    { "container": "3000", "host": "3000" },
+    { "container": "22", "host": "2222" }
+  ],
+  "volumes": [
+    { "container": "/data", "bind": "/volume1/docker/gitea/data" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Code-Server",
+  "name": "code-server",
+  "description": "VS Code in the browser",
+  "logo": "https://raw.githubusercontent.com/coder/code-server/main/docs/assets/logo.png",
+  "platform": "linux",
+  "image": "codercom/code-server:latest",
+  "ports": [
+    { "container": "8080", "host": "8085" }
+  ],
+  "volumes": [
+    { "container": "/home/coder/project", "bind": "/volume1/docker/code-server/project" }
+  ],
+  "environment": [
+    { "name": "PASSWORD", "value": "changeme" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "OpenSpeedTest",
+  "name": "openspeedtest",
+  "description": "Self-hosted speed test server",
+  "logo": "https://openspeedtest.com/images/logo.png",
+  "platform": "linux",
+  "image": "openspeedtest/latest",
+  "ports": [
+    { "container": "3000", "host": "3005" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Speedtest Tracker",
+  "name": "speedtest-tracker",
+  "description": "Track your internet speed over time",
+  "logo": "https://raw.githubusercontent.com/henrywhitaker3/Speedtest-Tracker/master/public/logo.png",
+  "platform": "linux",
+  "image": "ghcr.io/henrywhitaker3/speedtest-tracker:latest",
+  "ports": [
+    { "container": "80", "host": "8095" }
+  ],
+  "volumes": [
+    { "container": "/config", "bind": "/volume1/docker/speedtest-tracker/config" }
+  ],
+  "restart_policy": "unless-stopped"
+},
+
+{
+  "type": "container",
+  "title": "Whoogle Search",
+  "name": "whoogle",
+  "description": "Self-hosted Google search proxy",
+  "logo": "https://raw.githubusercontent.com/benbusby/whoogle-search/master/app/static/img/logo.png",
+  "platform": "linux",
+  "image": "benbusby/whoogle-search:latest",
+  "ports": [
+    { "container": "5000", "host": "5000" }
+  ],
+  "restart_policy": "unless-stopped"
+}
